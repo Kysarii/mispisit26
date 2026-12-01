@@ -1,5 +1,6 @@
 <article class="card news-card">
     <div class="card-source"><span class="channel-avatar">{{ item.source.title|first|upper }}</span><span>{{ item.source.title }}</span></div>
+    <p class="small-meta">Категория: {{ item.category }}</p>
     <h2><a href="{% url 'news:detail' item.id %}">{{ item.title }}</a></h2>
     <p class="card-excerpt">{{ item.content_text|truncatechars:180 }}</p>
     <div class="card-bottom"><time datetime="{{ item.indexed_at|date:'c' }}">{{ item.indexed_at|date:'d.m.Y · H:i' }}</time><a href="{% url 'news:detail' item.id %}" aria-label="Читать: {{ item.title }}">Читать<svg class="icon"><use href="#icon-arrow"/></svg></a></div>

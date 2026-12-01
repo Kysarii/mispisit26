@@ -38,6 +38,7 @@ class Publication(models.Model):
     )
     external_id = models.PositiveBigIntegerField("Номер публикации в Telegram")
     title = models.CharField("Заголовок", max_length=160)
+    category = models.CharField("Категория", max_length=80, default="Без категории")
     content_text = models.TextField("Текст новости")
     indexed_at = models.DateTimeField("Дата добавления", auto_now_add=True)
 

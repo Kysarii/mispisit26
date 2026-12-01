@@ -54,6 +54,7 @@ def create_news(data):
                 source=source,
                 external_id=int(post_id),
                 title=data["title"],
+                category=data.get("category") or "Без категории",
                 content_text=data["body"],
             )
             Notification.objects.create(publication=publication)

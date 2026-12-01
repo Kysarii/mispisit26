@@ -2,7 +2,7 @@ name: mispisit-linkevich
 
 services:
   app:
-    image: kysarii/mispisit26:0.0.5
+    image: kysarii/mispisit26:0.0.6
     ports:
       - "8000:8000"
     environment:
@@ -25,6 +25,33 @@ services:
       timeout: 5s
       retries: 12
       start_period: 10s
+
+  backup:
+    image: postgres:17.11
+    profiles: ["tools"]
+    environment:
+      PGPASSWORD: app
+    volumes:
+      - ./backup:/backup
+    command:
+      - sh
+      - -ec
+      - pg_dump -h db -U app -d app --clean --if-exists -f /backup/app.sql.tmp && mv /backup/app.sql.tmp /backup/app.sql
+    depends_on:
+      db:
+        condition: service_healthy
+
+  restore:
+    image: postgres:17.11
+    profiles: ["tools"]
+    environment:
+      PGPASSWORD: app
+    volumes:
+      - ./backup:/backup:ro
+    command: psql -h db -U app -d app --no-psqlrc --set ON_ERROR_STOP=on --single-transaction -f /backup/app.sql
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   dbdata:

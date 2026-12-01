@@ -6,9 +6,9 @@
 <div class="content-layout">
     <form class="card panel news-form" method="post" action="{% url 'news:create' %}" novalidate>
         {% csrf_token %}
-        <p class="form-intro">Все поля обязательны.</p>
+        <p class="form-intro">Поля со звёздочкой обязательны. Категорию можно не указывать.</p>
         {% for field in form %}
-        <div class="form-field"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }} <span class="required-mark" aria-hidden="true">*</span></label>{{ field }}<p class="field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p></div>
+        <div class="form-field"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="required-mark" aria-hidden="true">*</span>{% endif %}</label>{{ field }}<p class="field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p></div>
         {% endfor %}
         <div class="form-actions"><button class="btn button button-primary btn-primary" type="submit"><svg class="icon"><use href="#icon-plus"/></svg>Сохранить новость</button><a class="btn button button-plain btn-light" href="{% url 'news:list' %}">Отмена</a></div>
     </form>

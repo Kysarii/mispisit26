@@ -37,6 +37,14 @@ class NewsForm(forms.Form):
         widget=forms.Textarea(attrs={"class": "form-control", "rows": 8, "placeholder": "Расскажите о новости…"}),
         error_messages={"required": "Добавьте текст новости."},
     )
+    category = forms.CharField(
+        label="Категория",
+        max_length=80,
+        required=False,
+        empty_value="Без категории",
+        help_text="До 80 символов. Если не заполнить, будет «Без категории».",
+        widget=forms.TextInput(attrs={"class": "form-control", "placeholder": "Например, Технологии"}),
+    )
 
     def clean_source_url(self):
         parts = urlsplit(self.cleaned_data["source_url"])

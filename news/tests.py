@@ -31,7 +31,7 @@ class PublicationTests(TestCase):
         self.assertEqual(Notification.objects.get().publication_id, publication.pk)
         for url in (reverse("news:list"), reverse("news:detail", args=[publication.pk])):
             self.assertContains(self.client.get(url), "Категория: Технологии")
-        self.assertContains(self.client.get(reverse("news:home")), "v0.0.6")
+        self.assertContains(self.client.get(reverse("news:home")), "v0.0.7")
         self.assertContains(self.client.get(reverse("news:create")), 'name="category"')
 
     def test_missing_empty_and_whitespace_category_use_default(self):

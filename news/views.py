@@ -54,14 +54,19 @@ def home(request):
 @require_GET
 def news_list(request):
     query = request.GET.get("q", "").strip()[:120]
+    category = request.GET.get("category", "").strip()[:80]
     try:
         items = list_news()
         total = len(items)
-        if query:
-            items = list_news(query)
+        categories = sorted({item.category for item in items}, key=str.casefold)
+        if query or category:
+            items = list_news(query, category)
     except StorageError:
         return _storage_error(request)
-    return render(request, "news/news_list.html", {"news_items": items, "query": query, "total": total})
+    return render(request, "news/news_list.html", {
+        "news_items": items, "query": query, "category": category,
+        "categories": categories, "total": total,
+    })
 
 
 @require_http_methods(["GET", "POST"])

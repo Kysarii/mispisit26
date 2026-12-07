@@ -17,7 +17,7 @@ class DuplicateNewsError(Exception):
     pass
 
 
-def list_news(query=""):
+def list_news(query="", category=""):
     try:
         items = Publication.objects.select_related("source")
         if query:
@@ -26,6 +26,8 @@ def list_news(query=""):
                 | Q(content_text__icontains=query)
                 | Q(source__title__icontains=query)
             )
+        if category:
+            items = items.filter(category=category)
         return list(items)
     except DatabaseError as exc:
         raise StorageError("Не удалось прочитать новости из базы данных.") from exc

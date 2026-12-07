@@ -38,7 +38,7 @@
 ```text
 Репозиторий: https://github.com/Kysarii/mispisit26
 Ветка: lab7
-Pull Request: ссылка будет добавлена автором после открытия PR из lab7 в main
+Pull Request: https://github.com/Kysarii/mispisit26/pull/7
 Образ: kysarii/mispisit26:0.0.7
 Адрес: http://localhost:8000
 ```
